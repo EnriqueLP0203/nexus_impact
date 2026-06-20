@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Impact</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- header -->
+    <header class="header">
+      <div class="header-inner">
+        <h1 class="header-title">
+          <span class="title-nexus">NEXUS</span
+          ><span class="title-impact">IMPACT</span>
+        </h1>
+        <p class="header-subtitle">
+          Discover your favorite Genshin Impact characters
+        </p>
+      </div>
+    </header>
+
+    <!-- filters -->
+    <section class="filters-section" aria-label="Filters">
+      <div class="filters-inner">
+        <div class="filter-group">
+          <label for="filter-vision">Vision</label>
+          <select id="filter-vision">
+            <option value="">All</option>
+            <option value="pyro">Pyro</option>
+            <option value="hydro">Hydro</option>
+            <option value="anemo">Anemo</option>
+            <option value="electro">Electro</option>
+            <option value="dendro">Dendro</option>
+            <option value="cryo">Cryo</option>
+            <option value="geo">Geo</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-weapon">Weapon</label>
+          <select id="filter-weapon">
+            <option value="">All</option>
+            <option value="sword">Sword</option>
+            <option value="claymore">Claymore</option>
+            <option value="polearm">Polearm</option>
+            <option value="bow">Bow</option>
+            <option value="catalyst">Catalyst</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-region">Region</label>
+          <select id="filter-region">
+            <option value="">All</option>
+            <option value="mondstadt">Mondstadt</option>
+            <option value="liyue">Liyue</option>
+            <option value="inazuma">Inazuma</option>
+            <option value="sumeru">Sumeru</option>
+            <option value="fontaine">Fontaine</option>
+            <option value="natlan">Natlan</option>
+            <option value="nodkrai">Nod krai</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-rarity">Rarity</label>
+          <select id="filter-rarity">
+            <option value="">All</option>
+            <option value="5">5</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+
+        <button id="btn-reset" class="btn-reset" type="button">
+          Clear Filters
+        </button>
+      </div>
+    </section>
+
+    <div class="loading-msg" id="loading-msg">
+      <div class="spinner"></div>
+      <p>Loading characters...</p>
+    </div>
+
+    <div id="error-msg" class="error-msg" role="alert"></div>
+
+    <main class="grid" id="grid" aria-label="Character Grid"></main>
+
+    <div
+      id="modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Character Details"
+    >
+      <div class="modal-backdrop"></div>
+      <div class="modal-box">
+        <button
+          id="modal-close"
+          class="modal-close-btn"
+          type="button"
+          aria-label="Close Modal"
+        >
+          X
+        </button>
+        <div class="modal-content" id="modal-content"></div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+
+  <footer class="footer">
+    <p>
+      Data provided by
+      <a
+        href="https://gshimpact.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Gshimpact API</a
+      >
+      · Educational project made by Enrique Castillo, not affiliated with
+      HoYoverse
+    </p>
+  </footer>
+</html>
